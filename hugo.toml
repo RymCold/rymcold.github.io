@@ -3,8 +3,11 @@ locale = 'zh-cn'
 theme = 'hugo-theme-stack'
 title = '冰寒若叶睦'
 copyright = 'Authored by RymCold'
-paginate = 5
 defaultcontentlanguage = 'en'
+
+# 每页文章数（Hugo 0.128+ 的写法，paginate 已弃用）
+[pagination]
+    pagerSize = 5
 
 # TOC：默认只收 h2~h3，正文里用 h4 就收不到，这里放宽到 h4
 [markup.tableOfContents]

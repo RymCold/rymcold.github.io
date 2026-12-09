@@ -14,6 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  HUGO_VERSION: '0.172.0'
+  DART_SASS_VERSION: '1.109.0'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,17 +27,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Stack 主题走 dartsass 转译器，runner 上必须自备 Dart Sass
+      # 官方推荐做法：把 Dart Sass 原生二进制放进 /usr/local/bin
+      # 比 npm i -g sass 可靠（npm 装的是 JS 包装脚本，Hugo 有时定位不到）
       - name: Install Dart Sass
-        run: npm i -g sass
+        run: |
+          curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          sudo cp -r dart-sass/* /usr/local/bin/
+          rm -rf dart-sass*
+          sass --version
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.172.0'
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
-      # 想让草稿也上线，在命令末尾加 --buildDrafts
+      # 一旦构建失败，这步输出能直接告诉我们版本与依赖是否就位
+      - name: Diagnostics
+        run: |
+          echo "--- hugo ---"
+          hugo version
+          echo "--- sass ---"
+          which sass
+          sass --version
+          echo "--- theme ---"
+          ls -1 themes/
+
       - name: Build
         run: hugo --minify --gc
 
