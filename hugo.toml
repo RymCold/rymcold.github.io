@@ -1,0 +1,50 @@
+baseURL = 'https://rymcold.github.io/'
+locale = 'zh-cn'
+theme = 'hugo-theme-stack'
+title = '冰寒若叶睦'
+copyright = 'Authored by RymCold'
+paginate = 5
+defaultcontentlanguage = 'en'
+
+# TOC：默认只收 h2~h3，正文里用 h4 就收不到，这里放宽到 h4
+[markup.tableOfContents]
+    startLevel = 2
+    endLevel   = 4
+    ordered    = false
+
+# favicon：文件在 static/ 根目录，用绝对路径引用
+[params]
+    favicon = '/favicon.ico'
+
+# 头像：路径相对 assets/ 目录，不要带 assets/ 前缀
+[params.sidebar]
+    avatar = 'img/avatar.png'
+
+[[menu.social]]
+    identifier = 'github'
+    name = 'GitHub'
+    url = 'https://github.com/RymCold'
+    weight = 10
+    [menu.social.params]
+        icon = 'brand-github'
+        newTab = true
+
+[[menu.social]]
+    identifier = 'bilibili'
+    name = 'BiliBili'
+    url = 'https://space.bilibili.com/383126027'
+    weight = 30
+    [menu.social.params]
+        icon = 'brand-bilibili'
+        newTab = true
+
+[[menu.social]]
+    identifier = 'cnblog'
+    name = 'Cnblog'
+    url = 'https://www.cnblogs.com/rymcoldqwq'
+    weight = 50
+    [menu.social.params]
+        icon = 'link'
+        newTab = true
+
+        

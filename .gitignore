@@ -1,0 +1,18 @@
+# ── Hugo 构建产物，不进仓库 ──
+public/
+resources/_gen/
+.hugo_build.lock
+
+# ── 本地二进制，绝不提交 ──
+hugo.exe
+*.exe
+
+# ── Obsidian 工作区（含本机绝对路径，不要提交）──
+content/post/.obsidian/
+.obsidian/
+
+# ── 系统 / 编辑器 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
