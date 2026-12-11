@@ -1,0 +1,38 @@
+{{- /*
+  站点自定义样式（覆盖主题的空钩子，版本更新不会丢）
+  背景图放在 static/img/bg.jpg，页面里对应 /img/bg.jpg
+  想换图：替换该文件即可，不用改这里
+*/ -}}
+<style>
+    /* ===== 1. 整站背景图 =====
+       两层背景：上面是图片，下面是渐变兜底。
+       图片不存在时浏览器会跳过失败的那层，自动露出渐变，不会变白。 */
+    body {
+        background-color: var(--body-background);
+        background-image:
+            url('/img/bg.jpg'),
+            linear-gradient(160deg, #dbe6f6 0%, #e9eef8 45%, #f3eaf1 100%);
+        background-size: cover;                     /* 铺满，保持比例不拉伸 */
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;               /* 滚动时背景不动 */
+    }
+
+    /* iOS / 移动端对 fixed 支持差，改为跟随滚动 */
+    @media (max-width: 768px) {
+        body {
+            background-attachment: scroll;
+            background-position: center top;
+        }
+    }
+
+    /* ===== 2. 卡片半透明，让背景透出来 =====
+       不想要这个效果就把下面两块删掉，卡片会恢复成实心 */
+    :root {
+        --card-background: rgba(255, 255, 255, 0.85);
+    }
+
+    :root[data-scheme="dark"] {
+        --card-background: rgba(66, 66, 66, 0.88);
+    }
+</style>
