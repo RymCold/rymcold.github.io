@@ -32,7 +32,17 @@
         --card-background: rgba(255, 255, 255, 0.85);
     }
 
+    /* ===== 3. 暗色模式背景色 =====
+       --body-background 是主题控制全局底色的变量，这里显式设为 #303030
+       （所有用到它的地方：body、分页、搜索页、404 会一起统一） */
     :root[data-scheme="dark"] {
-        --card-background: rgba(66, 66, 66, 0.88);
+        --body-background: #303030;
+        --card-background: rgba(66, 66, 66, 0.9);
+    }
+
+    /* 暗色下关掉亮色渐变（和背景图）。想在暗色下也用自己的图，
+       把 none 换成 url('/img/bg-dark.jpg')，并另备一张暗色图 */
+    :root[data-scheme="dark"] body {
+        background-image: none;
     }
 </style>
