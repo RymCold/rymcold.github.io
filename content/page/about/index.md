@@ -11,13 +11,5 @@ menu:
 ---
 ### About the Author
 
-I am a student living in Tianjin.
-
-### My Journey
-
-2020 - 2023 Shijiazhuang No.2 Middle School 
-
-2023 - 2027 Hebei University of Technology 
-
-2027 - 2032 University of Science and Technology of China
+I am RymCold from Mio Fun Club. HAHA!
 
