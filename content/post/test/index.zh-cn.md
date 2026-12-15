@@ -8,6 +8,7 @@ tags:
 categories:
   - test
 draft: false
+weight: "114514"
 ---
 
 ## 这是一个灭火器

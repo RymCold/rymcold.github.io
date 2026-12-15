@@ -1,6 +1,6 @@
 ---
 title: Test 02
-date: 2026-12-09
+date: 2026-12-15
 slug: test-02
 summary: 这篇文章需要密码才能阅读。
 toc: true
@@ -11,6 +11,7 @@ tags:
 categories:
   - test
 description: Lock Test
+weight: "114515"
 ---
 
 <!--more-->

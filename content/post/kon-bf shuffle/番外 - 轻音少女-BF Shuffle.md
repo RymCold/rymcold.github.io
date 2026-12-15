@@ -9,6 +9,7 @@ tags:
 categories:
   - story
 draft: false
+weight: "1"
 ---
 ## Prologue
 
