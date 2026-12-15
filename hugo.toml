@@ -15,6 +15,10 @@ defaultcontentlanguage = 'en'
     endLevel   = 4
     ordered    = false
 
+# 允许 Markdown 正文里写原始 HTML（test-lock 的密码锁组件需要）
+[markup.goldmark.renderer]
+    unsafe = true
+
 # favicon：文件在 static/ 根目录，用绝对路径引用
 [params]
     favicon = '/favicon.ico'
