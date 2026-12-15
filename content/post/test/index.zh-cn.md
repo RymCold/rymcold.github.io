@@ -2,7 +2,7 @@
 title: " Test 01"
 date: 2026-12-09
 description: Test
-slug: pagination-test-01
+slug: test-01
 tags:
   - test
 categories:

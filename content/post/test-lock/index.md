@@ -1,7 +1,7 @@
 ---
 title: Test 02
 date: 2026-12-09
-slug: pagination-test-01
+slug: test-02
 summary: 这篇文章需要密码才能阅读。
 toc: true
 readingTime: true

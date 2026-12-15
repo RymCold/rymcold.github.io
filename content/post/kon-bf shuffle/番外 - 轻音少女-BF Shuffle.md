@@ -2,7 +2,7 @@
 title: " K-ON !!! BF Shuffle"
 date: 2022-10-01
 description: Another story about BF based on the original story of K-ON anime(Just for fun)
-slug: pagination-test-01
+slug: keion-bf-shuffle
 tags:
   - story
   - BF
